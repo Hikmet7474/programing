@@ -1,0 +1,6 @@
+FROM gcc:latest
+RUN apt-get update && apt-get install -y cmake
+WORKDIR /app
+COPY . .
+RUN mkdir -p build && cd build && cmake .. && make
+CMD ["./build/warehouse_app"]
